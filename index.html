@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Valentine Letter</title>
+    <style>
+        body {
+            margin: 0;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: linear-gradient(135deg, #ff9a9e, #fad0c4);
+            font-family: 'Segoe UI', sans-serif;
+            overflow-x: hidden;
+        }
+
+        .container {
+            position: relative;
+            cursor: pointer;
+            margin-top: 80px;
+        }
+
+        .envelope {
+            width: 420px;
+            height: 280px;
+            background: #ff4d6d;
+            border-radius: 10px;
+            position: relative;
+            box-shadow: 0 20px 35px rgba(0,0,0,0.25);
+        }
+
+        .flap {
+            position: absolute;
+            width: 0;
+            height: 0;
+            border-left: 210px solid transparent;
+            border-right: 210px solid transparent;
+            border-bottom: 140px solid #ff1e56;
+            top: -140px;
+            transform-origin: bottom;
+            transition: transform 0.8s ease;
+        }
+
+        .letter {
+            position: absolute;
+            width: 380px;
+            min-height: 280px;
+            background: white;
+            left: 20px;
+            top: 20px;
+            border-radius: 10px;
+            padding: 30px;
+            box-sizing: border-box;
+            text-align: center;
+            transition: transform 1s ease;
+            transform: translateY(0);
+            box-shadow: 0 15px 25px rgba(0,0,0,0.2);
+        }
+
+        .cover-text {
+            font-size: 24px;
+            font-weight: bold;
+            color: #ff1e56;
+            margin-top: 70px;
+        }
+
+        .inside-text {
+            display: none;
+            font-size: 18px;
+            line-height: 1.7;
+            color: #333;
+        }
+
+        .open .flap {
+            transform: rotateX(180deg);
+        }
+
+        /* Only move it a little — not outside screen */
+        .open .letter {
+            transform: translateY(-120px);
+        }
+
+        .open .cover-text {
+            display: none;
+        }
+
+        .open .inside-text {
+            display: block;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container" onclick="openEnvelope(this)">
+    <div class="flap"></div>
+    <div class="envelope"></div>
+
+    <div class="letter">
+        <div class="cover-text">
+            💌 Happy Valentine's Day 💌
+        </div>
+
+        <div class="inside-text">
+            i loveeee youuuuuuuuu soooo much yrrrr 💞<br><br>
+            tum bolti hona I want to live alone uh huh 😏<br><br>
+            mai tumko apne sey dur nhi Jane dunga 💕<br><br>
+            i loveeee youuuuuuuuu AISHA 😘😘💞
+        </div>
+    </div>
+</div>
+
+<script>
+    function openEnvelope(element) {
+        element.classList.toggle("open");
+    }
+</script>
+
+</body>
+</html>
